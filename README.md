@@ -1,10 +1,17 @@
-# Building deep learning based layer segmentation and pathology classification models in retinal OCT images
+# Building deep learning-based retinal diagnosis models focusingon false NORMAL images and layer-based features
 ![thumbnail](images/github_thumbnail_v2.png)
 
-This repository shares code and data used in the project. For detailed information, please check the technical report. *The repository is still under development, and further information will be added. Please refer to the LICENSE file for the policies about the contents in this repository, as well as data linked in this README.md.
+This repository shares code and data used in the summer project that I conducted. For detailed information, please check the technical report. Please refer to the LICENSE file for the policies about the contents in this repository and data linked in this README.md.
 
 ### Todo:
 Consideration of the OCT5k scripts used
+
+# Abstract
+Today, there is increasing attention to deep learning-based tools in the medical field, with their potential to speed up clinical processes and even enable early diagnosis of diseases by differentiating features that human clinicians cannot notice. The retina is part of the central nervous system, and it is being investigated whether retinal biomarkers can be used for effective early diagnosis of Alzheimer's Disease. With the aim of developing a computational model to enable this in the future, we explored deep learning-based pathology classification and retinal layer segmentation, particularly focusing on the use of a segmentation model to enhance diagnosis that relies on layer features. We trained ResNet-34 and Swin Transformer for the disease classification task on a combined dataset that consists of Kermany, OCTID, OCTDL, OIMHS, and CAVRI-H5 public datasets. They achieved macro-averaged F1 scores of 0.76 and 0.91, respectively. By looking at the images falsely predicted as NORMAL, we found that the ResNet-34 classifier was effective in filtering out apparently abnormal images. On the other hand, we worked on building a four-layer segmentation model with U-Net architecture by training it on OCT5k public dataset and evaluated the model with metrics such as the Dice Similarity Coefficient (DSC) and Sensitivity, as well as investigating whether adding simulated speckle noise affects the model's performance. We found that the trained model performs well on the test subset, with median DSCs above 0.8 for all four layers, and that adding noise to both the train and test subsets does not significantly affect the performance. The segmentation model was applied to the images predicted to be normal by the ResNet-34 classifier but actually diseased, and the layer thickness was calculated in each pathology for comparison. Although the work is preliminary, and a large part of it still remains qualitative, it sets the foundation for explainable retinal OCT disease classification models that clinicians can trust. 
+
+### Keywords
+Medical diagnosis, explainability, semantic segmentation, CNN, Transformer
+
 
 # Datasets
 Datasets used in this project can be found [here on Google Drive](https://drive.google.com/drive/folders/1BEMyyOkUQyTVCfcUH5FH_XqIwuxkk25_?usp=sharing). 
